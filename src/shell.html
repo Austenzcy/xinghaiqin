@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040b16">
+<meta name="dedication" content="">
+<title>星海琴 · 第 89 键 | The 89th Key</title>
+<meta name="description" content="一部 72 秒的星空短片，一架能弹出梦境的琴。写下一句「如果」，听海与星辰为你合奏。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星海琴 · 第 89 键">
+<meta property="og:description" content="把你的梦写成一段乐曲。十二幕粒子星空，一封可以弹奏的星笺。">
+<meta property="og:image" content="https://austenzcy.github.io/xinghaiqin/assets/poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23071122'/%3E%3Cpath d='M6 21v6m7-16v19m7-24v28m7-19v11m7-8v4' fill='none' stroke='%23ffe7b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<div id="stage">
+<canvas class="layer" id="field" aria-hidden="true"></canvas><canvas class="layer" id="sparks" aria-hidden="true"></canvas>
+<header>
+<div class="mast"><div id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20v7M12 11v19M20 5v29M28 14v13M36 18v5" stroke-width="1.6"/><circle cx="28" cy="8" r="1.7" fill="currentColor"/></svg><span>星海琴</span></div>
+<button id="filmButton" type="button"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" stroke-width="1.1"/><path d="M11 8.7L17.7 13L11 17.3Z" fill="currentColor" stroke="none"/></svg><span>观看短片</span><small>01:12</small></button></div>
+<nav>
+<button id="share" type="button"><svg viewBox="0 0 24 24"><path d="M5.5 10H3.5V21H20.5V10H18.5M12 15V2.5M7 7.5l5-5 5 5"/></svg></button>
+<button id="lang">EN</button>
+<button id="mute" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M2 9H6L11 5V19L6 15H2Z"/><path id="rays" d="M15 8Q19 12 15 16 M18.5 5Q25 12 18.5 19"/></svg></button>
+<button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 8.9a2.75 2.75 0 115.1 1.6C13.9 11.5 12 11.6 12 14 M12 17v.2"/></svg></button>
+<button id="full"><svg viewBox="0 0 22 22"><path d="M8 3H3V8M14 3H19V8M19 14V19H14M8 19H3V14"/></svg></button>
+</nav></header>
+<form id="intro" autocomplete="off">
+<div class="eyebrow" id="pre">THE 89TH KEY</div>
+<h1 id="name">第<i>89</i>键</h1>
+<p id="lead">写下一句「如果」，让星海为你谱曲。</p>
+<div id="compose"><svg viewBox="0 0 24 24"><path d="M10 2Q11 11 19 12Q11 13 10 22Q9 13 1 12Q9 11 10 2Z M19 1V7M16 4H22"/></svg><input id="dream" name="dream" maxlength="36" aria-label="你的梦" spellcheck="false" enterkeyhint="go" placeholder="如果，鲸能游过银河……"><button type="button" id="erase" hidden><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<div class="actions"><button class="primary" id="listen" type="submit"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor"><path d="M5 3L20 12L5 21Z"/></svg><span id="playText">听见它</span></button>
+<button class="secondary" id="next" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM14 3h7v7h-7z" stroke-width="1.25"/></svg><span id="newText">选择梦境</span></button></div>
+</form>
+<div id="transport" aria-label="播放控制">
+<button id="edit"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg><span>改写</span></button>
+<button id="toggle"></button>
+<input type="range" id="seek" min="0" max="28" step=".1" value="0">
+<span id="clock">0:00</span>
+<button id="save" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 2V15M7 10L12 15L17 10M4 16V21H20V16"/></svg><span>保存</span></button>
+<div id="saveMenu" hidden><button id="wave"><span>导出音乐</span><small>WAV</small></button><button id="letter"><span>制作可弹奏的星笺</span><small>HTML</small></button></div>
+</div>
+<div id="dedication" dir="auto"></div>
+<div id="keys"></div><div id="guide"></div><div id="toaster" role="status"></div>
+<dialog id="gallery" aria-labelledby="pickHeading">
+<div class="galleryTop"><h2 id="pickHeading">选择梦境</h2><button class="icon" id="dismissGallery"><svg viewBox="0 0 24 24"><path d="M5 5L19 19 M19 5L5 19"/></svg></button></div>
+<div id="cards"></div>
+</dialog>
+<dialog id="cinema" aria-labelledby="screenTitle">
+<div class="filmTop"><span id="screenTitle">第 89 键</span><button class="icon" id="dismissMovie"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+<video id="film" playsinline controls preload="none"></video>
+<div class="afterfilm"><a id="directMovie" target="_blank" rel="noopener">打开视频</a><button id="returnToPiano">回到星海琴</button></div></dialog>
+<dialog id="sharing" aria-labelledby="shareHeading">
+<button class="icon" id="dismissShare"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+<h2 id="shareHeading">分享星海琴</h2><div id="shares"></div><div id="fallback" hidden><input id="copyValue" readonly aria-label="URL"></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle"><button class="icon" id="close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button><div class="eyebrow">THE 89TH KEY</div>
+<h2 id="aboutTitle"></h2><p></p><p></p><p></p><p></p></dialog>
+</div>
+<script>
+@@AUDIO@@
+</script>
+<script>
+@@SCENES@@
+@@APP@@
+</script>
+</body></html>
